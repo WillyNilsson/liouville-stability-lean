@@ -1,3 +1,5 @@
+> **Historical review, qualified by manuscript 1.2.** The conclusion below predates public review `rev-2a51953c3371` and missed the ambient-group adaptedness qualification in the extension comparison and the explicit hypothesis of the return lemma. It is retained as a record of what was examined, not as a current readiness recommendation or independent evidence. The corrections and primary-source check are in `REVIEW_RESPONSE.md` and `Evidence/PRIMARY_SOURCE_CHECK.md`.
+
 # Stability: focused scope and hypothesis decision
 
 13 December 2026. ChatGPT/Codex audit under Willy Nilsson's direction. This is a bounded source review, with no new Lean execution, manuscript changes, submission, or external messages.

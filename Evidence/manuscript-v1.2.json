@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "manuscript_version": "1.2",
+  "proposed_certxiv_version": 2,
+  "base_public_commit": "abcc64c4dd85fe3981962fb54f39e80a3387527e",
+  "files": {
+    "Manuscript/source.tex": {
+      "bytes": 45301,
+      "sha256": "058fc90f6fe37b4835fdd1c5e0ada357580a624828251ae9699740fa247149b6"
+    },
+    "Manuscript/source.pdf": {
+      "bytes": 143945,
+      "sha256": "df3747edd0106b300f5bfbc6e0afad5103000484a1fa2df36731852120294d8a"
+    },
+    "references.bib": {
+      "bytes": 3367,
+      "sha256": "001df4e9511e9e7cd64d892777e4d2277286ea6036b6b6991338997e6be350e7"
+    }
+  },
+  "typesetting": {
+    "command": [
+      "tectonic",
+      "--untrusted",
+      "--keep-logs",
+      "--outdir",
+      "audits/stability/build-v1.2",
+      "audits/stability/release-v1.2/Manuscript/source.tex"
+    ],
+    "exit_code": 0,
+    "pages": 16,
+    "overfull_boxes": 0,
+    "underfull_boxes": 2,
+    "undefined_references": false,
+    "visually_inspected_pages": [
+      1,
+      2,
+      4,
+      8,
+      9,
+      11,
+      13,
+      14,
+      16
+    ],
+    "observations": "All changed pages are readable with no clipping, overlaps or cut-off mathematics. Two underfull bibliography paragraphs do not impair readability."
+  },
+  "proof_inputs_unchanged": 12,
+  "new_lean_execution": false,
+  "bounded_mathematical_review_draft_sha256": "b097b5cb92e649b0dfb5d5c9bbd98e0cb1e7d8018856515f2f96ade8b2dfcf17",
+  "later_manuscript_changes": "Added versioned primary-source citation locators, precise Forghani\u2013Frisch theorem-scope statement and attribution qualification; no change to the reviewed generation or branch corrections."
+}

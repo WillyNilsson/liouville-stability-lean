@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-13",
+  "base_public_commit": "abcc64c4dd85fe3981962fb54f39e80a3387527e",
+  "base_public_tree": "502a8eb05c67b4ae1b39d4021e0bdf4f0c98dc92",
+  "base_files_checked_against_public_git_blobs": 40,
+  "unchanged_proof_build_check_inputs": 12,
+  "unchanged_files": {
+    "Proof/LICENSE-UPSTREAM": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    "Proof/LiouvilleStability.lean": {
+      "sha256": "7d271151f0f5ce863e5375a31d1505563cd0c2a6b3e223f87f10cdb8f544bfd6",
+      "bytes": 166
+    },
+    "Proof/NOTICE": {
+      "sha256": "f76c125e64381e611b81312f0d1db8f5656d9a711cfff9f1f8bacffb2b4e957b",
+      "bytes": 1065
+    },
+    "Proof/OrbitEntropy.lean": {
+      "sha256": "979b34ab19ee8df84ad158e40d182ef380b056353484074544d06edab8c30df7",
+      "bytes": 54935
+    },
+    "Proof/README.md": {
+      "sha256": "6bfe0931e90e8e9348858eb5fda76d9d8faf74b927d8d1963324643630a1a86a",
+      "bytes": 1115
+    },
+    "Proof/SpacedPolynomials.lean": {
+      "sha256": "d86e8608debb585622a6d42a65d6bc98f4c1c9500b6e2f1144cb616f5334af10",
+      "bytes": 89008
+    },
+    "Proof/StabilityTarget.lean": {
+      "sha256": "abbed8bb490d16d469af221272a1b2250dcd0062af6dd727293bac28b460a5ec",
+      "bytes": 5736
+    },
+    "Proof/lake-manifest.json": {
+      "sha256": "8348aad7b4725812885136a0e6c43e949f90c25995eae98d3cd68880e850fd78",
+      "bytes": 3547
+    },
+    "Proof/lakefile.toml": {
+      "sha256": "9bc410aa77e1a9f986d003eaa76731127dfff610e5766687e9e59741e0d6ef09",
+      "bytes": 380
+    },
+    "Proof/lean-toolchain": {
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "bytes": 25
+    },
+    "certxiv.json": {
+      "sha256": "56db3b840c7dbb17f083369201377ce55febb0f2a4f1971db4f589dbf716006d",
+      "bytes": 118
+    },
+    "verify.py": {
+      "sha256": "5900024a68fb9561157f10f34e6a6e633ae39c41f217ba0bb93d1461c13d9fe5",
+      "bytes": 3256
+    }
+  },
+  "new_lean_execution": false,
+  "new_fresh_replay": false,
+  "main_theorem_law_classes_changed": false,
+  "scope": "Written statement corrections, primary-source locators, scope and historical evidence clarification; the formal sources and build/check inputs are byte-identical."
+}

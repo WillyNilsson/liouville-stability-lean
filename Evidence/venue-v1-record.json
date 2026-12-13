@@ -1,0 +1,39 @@
+{
+  "observed_at_utc": "2026-12-13T21:40:10.399545+00:00",
+  "request_url": "https://certxiv.org/api/v1/papers/certxiv:2612.00072",
+  "authentication": "none",
+  "paper_id": "certxiv:2612.00072",
+  "version": 1,
+  "displayed_tcb": "TCB-0",
+  "declared_tcb": "TCB-0",
+  "source_commit": "abcc64c4dd85fe3981962fb54f39e80a3387527e",
+  "verification_jobs": [
+    {
+      "job_id": "job-cfb7a1f99edf",
+      "status": "verified",
+      "commit_sha": "abcc64c4dd85fe3981962fb54f39e80a3387527e",
+      "earned_tcb": "TCB-0",
+      "proof_system": "Lean 4 (v4.33.1)",
+      "runner_kind": "github-actions",
+      "created_at": "2026-12-13T21:10:47+00:00"
+    },
+    {
+      "job_id": "job-964a5241fb38",
+      "status": "verified",
+      "commit_sha": "abcc64c4dd85fe3981962fb54f39e80a3387527e",
+      "earned_tcb": "TCB-2",
+      "proof_system": "Docker Sandboxed Python",
+      "runner_kind": "container-sandbox",
+      "created_at": "2026-12-13T21:10:46+00:00"
+    }
+  ],
+  "public_review": {
+    "review_id": "rev-2a51953c3371",
+    "version": 1,
+    "status": "completed",
+    "composite_score": 59,
+    "verdict_code": "major_revisions",
+    "created_at": "2026-12-13T21:28:31+00:00"
+  },
+  "scope": "Historical v1 public readback. The formal jobs cover the finite Lean package; the written group conclusions remain outside its declarations. This is not a v2 receipt."
+}

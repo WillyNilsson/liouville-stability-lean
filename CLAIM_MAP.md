@@ -1,6 +1,6 @@
 # Claim and formal scope map
 
-Public preparation version 1.1, 13 December 2026. This map identifies mathematical statements, not merely files that happen to compile. All seven targets below are in the namespace `StabilityTarget` and are proved from the original modules without changing their statements.
+Public manuscript version 1.2, 13 December 2026. This map identifies mathematical statements, not merely files that happen to compile. All seven targets below are in the namespace `StabilityTarget` and are proved from the original modules without changing their statements.
 
 | Written or supporting claim | Formal source declaration | Named expanded target | Essential scope and hypotheses |
 |---|---|---|---|
@@ -29,13 +29,17 @@ The joint declaration `OrbitEntropy.laurent_process` is stronger than the closed
 | Construction of switch/cube words from an arbitrary adapted finite-entropy walk | Written proof. Group generation and semigroup generation are distinguished in the manuscript. |
 | Identification of switch-sum entropy with conditional group-endpoint entropy | Written proof. |
 | Finite-to-countable residual-law approximation and passage to the entropy rate | Written proof. The approximation is made at each fixed horizon using the bound between zero and `n * log 2`. |
-| Negative direction, split-extension comparison, finite-index passage, prime filtrations and linear-group reductions | Written proofs using the cited external results. |
+| Negative direction, split-extension comparison, finite-index passage, prime filtrations and linear-group reductions | Written proofs using cited results. The comparison has an adapted first law and a semigroup-generating second law; the return lemma starts with an adapted law. The prime test is applied after the finite-index nilpotent-by-abelian reduction; nonamenability is handled separately. |
 | Drift example explaining why symmetry/centering cannot simply be dropped | Written example. It is not replaced by the finite entropy targets. |
 
-The focused review in `BOUNDED_REVIEW.md` found no concrete hypothesis defect in the portions examined. It was not an end-to-end referee report, independent human review, novelty certification, or proof of the unformalized chain. The main theorem retains its original measure classes: symmetric adapted laws of finite second moment in the Liouville alternative, and adapted laws of finite entropy in the positive-entropy alternative. The conclusion in the latter is absolute entropy, not the stronger relative-entropy statement studied in the separate Rates manuscript.
+The historical `BOUNDED_REVIEW.md` missed the ambient-group qualification in the comparison paragraph and the explicit adaptedness hypothesis in the first-return statement. The public v1 review identified these gaps in the statements; version 1.2 repairs them and documents the actual applications in `REVIEW_RESPONSE.md`. The bounded review is not an independent correctness certificate. The main theorem retains its original measure classes: symmetric adapted laws of finite second moment in the Liouville alternative, and adapted laws of finite entropy in the positive-entropy alternative. The conclusion in the latter is absolute entropy, not the stronger relative-entropy statement studied in the separate Rates manuscript.
 
 ## Evidence interpretation
 
 The exact observed results and source hashes are in `Evidence`. All forty axiom reports passed: seven named expanded targets and 33 underlying declarations, each using only `propext`, `Classical.choice` and `Quot.sound`. The complete `LiouvilleStability` import graph subsequently passed `leanchecker --fresh -v LiouvilleStability` with all formal inputs unchanged. `Evidence/kernel-results.json` records the actual command, runtime, memory and input hashes. `Evidence/dependency-results.json` records the pinned dependency source checks.
 
 These results cover the finite mathematical statements above and their Lean dependencies. They do not prove the unformalized group-level chain or assert a venue decision. The initial reused object for the unchanged polynomial source is documented separately from the fresh kernel replay.
+
+The fifteen auxiliary claim rows visible in the original venue record are not the complete formal inventory. The seven named expanded targets in the first table, with their full released source and axiom reports, identify the stronger finite statements. Neither inventory includes the group dichotomy as a Lean theorem.
+
+`Evidence/source-object/spacing-source-equivalence.json` links the exact released polynomial source to its earlier actual source elaboration and the byte-identical reused object. That follow-up ran no Lean command and leaves the historical fresh receipt unchanged.
