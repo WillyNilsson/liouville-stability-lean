@@ -1,0 +1,57 @@
+{
+  "reused_mathlib_objects": true,
+  "reused_spaced_polynomials_object": "reused-spacing-object.json",
+  "results": [
+    {
+      "module": "OrbitEntropy",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "OrbitEntropy.lean",
+        "-o",
+        ".lake/build/lib/lean/OrbitEntropy.olean",
+        "-i",
+        ".lake/build/lib/lean/OrbitEntropy.ilean"
+      ],
+      "exit_code": 0,
+      "seconds": 13.761,
+      "source_sha256": "979b34ab19ee8df84ad158e40d182ef380b056353484074544d06edab8c30df7",
+      "wait4_elapsed_and_peak_rss_KiB": "13.76\t3608480"
+    },
+    {
+      "module": "StabilityTarget",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "StabilityTarget.lean",
+        "-o",
+        ".lake/build/lib/lean/StabilityTarget.olean",
+        "-i",
+        ".lake/build/lib/lean/StabilityTarget.ilean"
+      ],
+      "exit_code": 0,
+      "seconds": 8.663,
+      "source_sha256": "abbed8bb490d16d469af221272a1b2250dcd0062af6dd727293bac28b460a5ec",
+      "wait4_elapsed_and_peak_rss_KiB": "8.663\t3443440"
+    },
+    {
+      "module": "LiouvilleStability",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "LiouvilleStability.lean",
+        "-o",
+        ".lake/build/lib/lean/LiouvilleStability.olean",
+        "-i",
+        ".lake/build/lib/lean/LiouvilleStability.ilean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.736,
+      "source_sha256": "7d271151f0f5ce863e5375a31d1505563cd0c2a6b3e223f87f10cdb8f544bfd6",
+      "wait4_elapsed_and_peak_rss_KiB": "4.736\t3359056"
+    }
+  ]
+}

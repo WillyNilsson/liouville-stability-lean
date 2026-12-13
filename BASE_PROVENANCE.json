@@ -1,0 +1,70 @@
+{
+  "repository": "WillyNilsson/paper-review",
+  "commit": "aec8694f601890141c55b430f49daa37ede489eb",
+  "review_date": "2026-12-13",
+  "new_lean_execution": false,
+  "manuscript_changes": false,
+  "formal_md_present": false,
+  "files": [
+    {
+      "local_path": "source/REVIEW.md",
+      "sha256": "2e9949267c17b66c4c87a359049b6a16e2b03b7eb27d617fe8f406d392f7d505",
+      "bytes": 959,
+      "original_reviewed_sha256": "db2179ab577beb86ed5d341f5df9c412d1d5e38239a3d2bac929346801ca75a7",
+      "repackaging": "Only two context links changed to pinned original-repository URLs."
+    },
+    {
+      "local_path": "source/paper.tex",
+      "sha256": "37eef05bf4e867f0146a8c3282e8742229bf1dbf63761b3a389ee50757d55c67",
+      "bytes": 42161
+    },
+    {
+      "local_path": "source/proof/OrbitEntropy.lean",
+      "sha256": "979b34ab19ee8df84ad158e40d182ef380b056353484074544d06edab8c30df7",
+      "bytes": 54935
+    },
+    {
+      "local_path": "source/proof/README.md",
+      "sha256": "47202d44b08ba16939ef14540370ca808e50406400116223d22ab9b7d363df58",
+      "bytes": 1893
+    },
+    {
+      "local_path": "source/proof/SpacedPolynomials.lean",
+      "sha256": "d86e8608debb585622a6d42a65d6bc98f4c1c9500b6e2f1144cb616f5334af10",
+      "bytes": 89008
+    },
+    {
+      "local_path": "source/proof/StabilityTarget.lean",
+      "sha256": "d8ebedabc15b914f2b03f3d24e1173d7de54a5ada0ed05c59a6652a947e6ed2c",
+      "bytes": 5245
+    },
+    {
+      "local_path": "source/proof/lake-manifest.json",
+      "sha256": "68fc0adab79cd7b30eccf2727629d0fd9656852ee0bb6e0cd372c38a3a3bf1ff",
+      "bytes": 3546
+    },
+    {
+      "local_path": "source/proof/lakefile.toml",
+      "sha256": "f0dcf2146450883ec502c263fa513b984d7a8f4ba1ad39881c3209954e6fedd8",
+      "bytes": 1103
+    },
+    {
+      "local_path": "source/proof/lean-toolchain",
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "bytes": 25
+    },
+    {
+      "local_path": "source/proof/NOTICE",
+      "sha256": "f76c125e64381e611b81312f0d1db8f5656d9a711cfff9f1f8bacffb2b4e957b",
+      "bytes": 1065,
+      "upstream_git_blob": "04ec7c388f1714a732305b88895996bd98f9aa96"
+    },
+    {
+      "local_path": "source/proof/LICENSE-UPSTREAM",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "upstream_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    }
+  ],
+  "repackaging_note": "Original notices preserved; historical review-context links made absolute. Mathematical manuscript and Lean files unchanged. No new Lean execution."
+}

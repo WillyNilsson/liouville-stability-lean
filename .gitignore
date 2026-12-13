@@ -1,0 +1,5 @@
+Proof/.lake/
+Manuscript/*.aux
+Manuscript/*.log
+Manuscript/*.out
+tmp/

@@ -1,0 +1,2 @@
+Command: lake env lean OrbitEntropy.lean -o .lake/build/lib/lean/OrbitEntropy.olean -i .lake/build/lib/lean/OrbitEntropy.ilean
+LEAN_NUM_THREADS=1

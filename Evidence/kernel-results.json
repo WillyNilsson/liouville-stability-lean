@@ -1,0 +1,25 @@
+{
+  "module": "LiouvilleStability",
+  "fresh": true,
+  "command": [
+    "lake",
+    "env",
+    "leanchecker",
+    "--fresh",
+    "-v",
+    "LiouvilleStability"
+  ],
+  "exit_code": 0,
+  "seconds": 467.312,
+  "inputs_unchanged": true,
+  "source_sha256": {
+    "LiouvilleStability.lean": "7d271151f0f5ce863e5375a31d1505563cd0c2a6b3e223f87f10cdb8f544bfd6",
+    "OrbitEntropy.lean": "979b34ab19ee8df84ad158e40d182ef380b056353484074544d06edab8c30df7",
+    "SpacedPolynomials.lean": "d86e8608debb585622a6d42a65d6bc98f4c1c9500b6e2f1144cb616f5334af10",
+    "StabilityTarget.lean": "abbed8bb490d16d469af221272a1b2250dcd0062af6dd727293bac28b460a5ec",
+    "lakefile.toml": "9bc410aa77e1a9f986d003eaa76731127dfff610e5766687e9e59741e0d6ef09",
+    "lake-manifest.json": "8348aad7b4725812885136a0e6c43e949f90c25995eae98d3cd68880e850fd78",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "wait4_elapsed_and_peak_rss_KiB": "467.311\t3496884"
+}

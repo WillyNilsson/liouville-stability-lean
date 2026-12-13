@@ -1,0 +1,9 @@
+{
+  "status": "initial compiled object reused; a new whole-graph kernel replay is separately required",
+  "source_sha256": "d86e8608debb585622a6d42a65d6bc98f4c1c9500b6e2f1144cb616f5334af10",
+  "object_sha256": "885d821c5aed67add5ba2bc8309bcea24fd14025a2aa57a8007d59ba3fbf92cc",
+  "source_equals_reviewed_original": true,
+  "origin": "byte-identical SpacedPolynomials source previously elaborated in the spaced-polynomials-lean preparation project",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

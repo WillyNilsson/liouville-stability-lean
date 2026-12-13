@@ -1,0 +1,478 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[unicode,colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\diam}{\operatorname{diam}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{.23em}
+\author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
+\date{13 December 2026 \quad $\cdot$ \quad Public manuscript 1.1}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\J}{\mathcal J}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Liu}{\mathrm{Liouville}}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\rr}{\operatorname{rk}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\ann}{\operatorname{Ann}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Fol}{\operatorname{F\o l}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lqtwo}{\log 2}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\given}{\mathrel{|}}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Stability of the Liouville property for\\ nilpotent-by-abelian and linear groups}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a finitely generated group which is virtually nilpotent-by-abelian or linear over a field. We prove a dichotomy. Either every symmetric adapted measure of finite second moment is Liouville, or every adapted measure of finite entropy has nontrivial Poisson boundary. The alternatives are distinguished by a test on the prime quotients of cyclic modules. In characteristic zero the critical case requires two algebraically independent multipliers and a third multiplicatively independent one. The key step is an entropy inequality for random sums. A rank-three lattice of independent binary choices in an abelian normal subgroup suffices even when the projected walk spends a negligible proportion of its time on that lattice. Ordering a finite box and adding the future increments in reverse order gives the required bound. Lean verifies the finite orbit-entropy estimate and its Laurent polynomial input; the group dichotomy and prime criterion are written proofs.
+\end{abstract}
+
+\paragraph{Methodology.}
+Willy Nilsson directed the project. ChatGPT/Codex developed the proofs, performed the technical checks and wrote the manuscript. This is a written argument. Section~\ref{formal} describes the formal verification of the finite entropy bound and its Laurent polynomial instance. There is no claim of independent human verification. The source and a claim-by-claim scope map are available in the \href{https://github.com/WillyNilsson/liouville-stability-lean}{public replay repository}. Version 1.1 packages the existing argument and formal sources for independent replay; it does not extend the group-level formal coverage.
+
+\section{The question}
+
+The Liouville property says that every bounded harmonic function is constant. We use right random walks, natural logarithms and countable discrete groups. A measure is \emph{adapted} if its support generates the group as a group. We reserve \emph{nondegenerate} for generation as a semigroup. Moments refer to a word metric from a finite generating set. A simple walk is uniform on a finite symmetric generating set.
+
+The stability problem asks whether two simple walks on the same group can give different answers to the Liouville question. Erschler and Frisch \cite{ef} proved stability for linear groups of positive characteristic and isolated a remaining dimension in characteristic zero. Erschler, Frisch and Rychnovsky \cite{efr} linked this case to divisibility of polynomials. We prove the following.
+
+
+\newpage
+\begin{theorem}\label{main}
+Let $G$ be finitely generated. Suppose $G$ is virtually nilpotent-by-abelian or admits a faithful finite dimensional representation over a field. Exactly one of the following holds.
+\begin{enumerate}
+\item Every adapted symmetric measure with finite second moment is Liouville.
+\item Every adapted finite-entropy measure has positive asymptotic entropy.
+\end{enumerate}
+In particular the existence of even one adapted Liouville probability of finite entropy is equivalent to the Liouville property for all simple walks.
+\end{theorem}
+
+A nonamenable group is in case 2. By the Tits alternative and virtual triangularization \cite{tits,malcev}, for amenable linear groups it suffices to work with a finite-index triangular group. More generally let $H\le G$ have finite index and let $N\triangleleft H$ be nilpotent with $Q=H/N$ abelian. Write $N_1=N$, $N_{i+1}=[N,N_i]$. Each
+\[
+                        M_i=N_i/N_{i+1}
+\]
+is an additive module over $R=\Z[Q]$ by conjugation. We allow $M_i$ to be infinitely generated. We write $Q$ additively and use $[q]$ for its units in the group ring.
+
+\begin{theorem}\label{test}
+In this setting case 2 holds exactly when, for some $i$ and $b\in M_i$, a proper prime $\p$ of $R$ containing $\ann_R(b)$ has the following property. Put
+\[
+ k=\operatorname{Frac}(R/\p),\qquad D=\operatorname{im}(Q\to k^\times),\quad
+ d=\td_{k_0}k,\quad r=\rr D
+\]
+where $k_0$ is the prime field and rank ignores torsion. The condition is
+\begin{equation}\label{criterion}
+\begin{cases}
+d\ge 3 &\text{in positive characteristic},\\
+d\ge 2\ \text{and}\ r\ge 3 &\text{in characteristic zero}.
+\end{cases}
+\end{equation}
+One may equivalently use any finite normal series from $N$ down to $1$ whose successive kernels are abelian with action factoring through $Q$.
+\end{theorem}
+
+For example, the multiplier group generated by $x,y,1+x,1+y$ in $\Q(x,y)$ has $d=2$, $r=4$. A walk can have transient motion even in directions missed by a distinguished subgroup. The issue is to show that signed relations involving the extra directions do not erase almost all of the entropy produced inside that subgroup.
+
+\paragraph{Relation to previous results.}
+The criterion of Erschler and Frisch \cite[Theorem 9.1]{ef} uses a linearly independent orbit over a field. In the critical case the orbit can have many integer relations. Our argument uses only uniqueness of finite binary sums on one rank-three lattice. Erschler, Frisch and Rychnovsky \cite[Theorem B]{efr} use this uniqueness for the group with three specified multipliers. The transfer to additional directions is the main new step here.
+
+
+\newpage
+\section{Entropy and passage to a subgroup}\label{basics}
+
+Write $\mathcal H$ for Shannon entropy and
+$h(\mu)=\lim_n n^{-1}\mathcal H(\mu^{*n})$, where the limit exists by subadditivity. We record details of the entropy criterion \cite{kv} to specify when semigroup generation is used.
+
+\begin{lemma}\label{eq}
+For an adapted finite-entropy $\mu$ the following are equivalent.
+\begin{enumerate}
+\item All bounded $\mu$-harmonic functions are constant.
+\item $h(\mu)=0$.
+\item For $\nu=(\delta_e+\mu)/2$, $\|g\nu^{*n}-\nu^{*n}\|_{\tv}\to0$ for every $g$.
+\end{enumerate}
+If these conditions hold, $G=SS^{-1}$ for the monoid $S$ generated by $\supp\mu$.
+\end{lemma}
+\begin{proof}
+Laziness preserves harmonic functions. Conditioning on the number of active steps changes the endpoint entropy by at most $\log(n+1)$, giving $h(\nu)=h(\mu)/2$. For the lazy walk $X_n$ with first step $Y$,
+\[
+ I(Y;X_n)=\mathcal H(\nu^{*n})-\mathcal H(\nu^{*(n-1)})\downarrow h(\nu).
+\]
+The decrease follows from data processing and the limit follows by averaging. If $h=0$, Pinsker's inequality applied to each fixed atom gives $\|g\nu^{*(n-1)}-\nu^{*n}\|_{\tv}\to0$ for $g\in\supp\nu$. This includes the identity. Translation and the triangle inequality give 3 for the generated group. Taking common atoms gives $G=SS^{-1}$.
+
+Condition 3 implies 1 by the mean value property. If 3 fails, there are a fixed $g$, integers $n_j\to\infty$ and functions $|f_j|\le1$ with $P^{n_j}f_j(g)-P^{n_j}f_j(e)$ bounded away from zero, where $P$ denotes convolution by $\nu$. Take a pointwise convergent subsequence of $P^{n_j}f_j$. The limit is harmonic since $\|\nu^{*(n+1)}-\nu^{*n}\|_{\tv}\to0$ by the unimodality and vanishing largest atom of the binomial mixing law. This contradicts 1.
+
+Finally under 3, the first step lumped into finitely many atoms and a remainder has vanishing mutual information with $X_n$. Indeed each conditional endpoint law converges in total variation to the unconditional one, by averaging and dominated convergence. Thus the mean distance of the posterior from the prior tends to zero and finite-alphabet entropy is uniformly continuous. The missing information is bounded by the conditional entropy of $Y$ given its lumping, which tends to zero as the retained atoms exhaust the support. Hence $h=0$.
+\end{proof}
+
+In particular a nonamenable group is in case 2, by the approximate invariance in 3. On a finitely generated group a finite first moment gives finite entropy, by comparison with a summable distribution proportional to $e^{-c|g|}$ for large $c$.
+
+
+\newpage
+\begin{lemma}\label{finite}
+If $H$ has finite index in $G$, first return to $H$ preserves adaptedness, finite entropy and the Liouville property. It also preserves symmetry and finite second moment when present.
+\end{lemma}
+\begin{proof}
+The walk on $H\backslash G$ is irreducible since its generators act as permutations of a finite set. The positive return time $\tau$ has an exponential tail. Every positive loop at $H$ is a product of first-return loops. Choose positive words $r_v$ from the base coset to $v$ and $l_v$ back, with empty words allowed. For every edge labelled by a support element $s$, the Schreier generator
+\[
+        r_v s r_{vs}^{-1}=(r_v s l_{vs})(r_{vs}l_{vs})^{-1}
+\]
+belongs to the group generated by these loops. This proves adaptedness even when the measure does not generate as a semigroup.
+
+The stopped word has entropy $\E\tau\,\mathcal H(\mu)$, by the product formula for its probability and independence of step $j$ from $\{\tau\ge j\}$. The return position is its image. Reversing and inverting a first-return word proves symmetry. For the second moment, Minkowski bounds the $L^2$ norm of the stopped length by $\||Y|\|_2\sum_{j\ge1}\PP(\tau\ge j)^{1/2}$ in the ambient metric. The subgroup word metric is bounded by a constant times the restricted metric, by finite Schreier rewriting. Finally bounded harmonic functions restrict by optional stopping and extend by expectation at the first hit, allowing time zero when starting in $H$. These operations are inverse.
+\end{proof}
+
+\section{A finite entropy inequality}
+
+Let $Q$ be abelian and act by automorphisms on an abelian group $M$. Fix $b\in M$, write $b_q=q\cdot b$, and for each finite multiset $A$ of sites in $Q$ put
+\[
+      F(A)=\mathcal H\left(\sum_{q\in A}\varepsilon_q b_q\right),\qquad
+      \Delta_u(A)=F(A+\{u\})-F(A).
+\]
+Here and below each occurrence gets its own independent fair bit in $\{0,1\}$. The plus sign between multisets adds multiplicities. Translation of a multiset by $z$ is written $zA$. Then $F(zA)=F(A)$ by the automorphism property.
+
+The gain $\Delta_u(A)$ is the mutual information between the new bit and the sum including it. Indeed conditioning on the bit leaves just a translate of the old sum. Thus
+\begin{equation}\label{diminish}
+ 0\le \Delta_u(A+C)\le\Delta_u(A)\le\lqtwo.
+\end{equation}
+The middle inequality is data processing under the addition of independent noise. This is the submodularity of entropy for independent sums \cite{mad}. Multiplicities are important when a walk revisits a site.
+
+
+\newpage
+\subsection{The cost of one later bit}
+
+Order a nonempty finite set $B\subset Q$ arbitrarily and let $B_{<u}$ denote the sites before $u$. Introduce
+\[
+  g(A)=\frac{1}{|B|}\sum_{u\in B}
+            \Delta_u(u A+B_{<u}).
+\]
+Here $u A$ means that $u$ is added to every site of $A$, including when $u=0$. By telescoping, invariance and \eqref{diminish},
+\begin{equation}\label{sandwich}
+       g(\varnothing)=F(B)/|B|,\qquad 0\le g(A)\le\Delta_0(A).
+\end{equation}
+
+\begin{lemma}\label{loss}
+Let $Z$ take values in a finite set $W\subset Q$, with largest atom at most $a$. For every fixed multiset $A$,
+\begin{equation}\label{concentrate}
+  \E\{g(ZA)-g(ZA+\{Z\})\}
+       \le a\,\frac{|B+W|}{|B|}\,\lqtwo .
+\end{equation}
+Here $B+W$ is the ordinary sumset.
+\end{lemma}
+\begin{proof}
+For fixed $t$ define
+\[
+ c(u,t)=\Delta_u(tA+B_{<u})
+       -\Delta_u(tA+\{t\}+B_{<u}).
+\]
+Each term is nonnegative. For every $t$, telescoping the two sums in the \emph{same} order gives
+\[
+            \sum_{u\in B} c(u,t)
+          = \Delta_t(tA)-\Delta_t(tA+B)\le \lqtwo .
+\]
+Multiply the left side of \eqref{concentrate} by $|B|$. It becomes
+\[
+ \sum_{z\in W}\PP(Z=z)\sum_{u\in B}c(u,u+z)
+ \le a\sum_{t\in B+W}\sum_{u\in B} c(u,t).
+\]
+Indeed for fixed $t,u$ there is at most one $z$ with $u+z=t$. This proves the bound.
+\end{proof}
+
+\subsection{The cost of a path}
+
+Take any ordered list $x_1,\dots,x_m$ of sites. For $i<j$ put $z_{ij}=x_j-x_i$ and $A_j=\{x_k-x_j:k>j\}$ with multiplicities. Write
+\[
+                    L(z,A)=g(zA)-g(zA+\{z\}).
+\]
+Adding sites from the end of the list and using \eqref{sandwich} gives
+\begin{equation}\label{path}
+ F(\{x_1,\ldots,x_m\})
+ \ \ge\ m\,\frac{F(B)}{|B|}-\sum_{i<j}L(z_{ij},A_j).
+\end{equation}
+Indeed, at $i$ the gain is $\Delta_0(A_i)\ge g(A_i)$. Building $A_i$ from time $m$ down to $i+1$ gives $g(\varnothing)-g(A_i)=\sum_{j>i}L(z_{ij},A_j)$. The later sites in the argument of $L$ are measured relative to $x_j$. This choice is what allows us to condition on them.
+
+
+\newpage
+\section{Entropy from three directions}\label{positive}
+
+Call a family $(b_u)_{u\in L}$ \emph{dissociated} if distinct finite subsets have distinct sums. This is equivalent to the absence of a nonzero finitely supported signed relation with coefficients in $\{-1,0,1\}$.
+
+\begin{theorem}\label{transfer}
+Suppose $G$ is countable and $M$ an abelian normal subgroup. Suppose the conjugation action on $M$ factors through a surjection $\pi:G\to Q$ onto an abelian group. Assume some $b\in M$ has a dissociated orbit indexed by a subgroup $L\cong\Z^3$ of $Q$. Every adapted finite-entropy walk on $G$ then has positive asymptotic entropy.
+\end{theorem}
+\begin{proof}
+Replace $Q$ by its image in $\operatorname{Aut}(M)$. The restriction to $L$ is injective by dissociation. Now $\pi(M)=0$, since $M$ is abelian.
+
+Suppose $h(\mu)=0$. Write $\nu$ for its lazy version. By Lemma~\ref{eq}, $b=xy^{-1}$ for two words in the support of $\nu$. Their images under $\pi$ agree.
+
+There are eight more positive words whose images under $\pi$ form a translate of $\{0,1\}^3$ in the chosen coordinates of $L$. Indeed each of the three basis vectors is the difference of two images of positive words. Concatenate one choice for each vector. Pad all ten words by identities to a common length $k$. The distribution $\nu^{*k}$ admits the following mixture description.
+\begin{enumerate}
+\item With probability $\eta>0$ use the uniform distribution on the eight words, evaluated in $G$.
+\item With probability $\varepsilon>0$ use a fair choice between $y$ and $x=by$.
+\item Otherwise use the residual law.
+\end{enumerate}
+Here $\eta$ can be chosen small enough that $\varepsilon$ can then be chosen arbitrarily small. Overlap of the component supports is harmless. Each step receives an independent label for this mixture.
+
+Consider $n$ such steps. Record the labels and all outcomes except for the fair choices in item 2, called switches. The projected path in $Q$ is determined. Let $S_i$ be the position in $Q$ immediately \emph{before} step $i$ and use the sites $S_i$ of the switches, in chronological order, as the list in \eqref{path}. Relative to the product with all switches set to $y$, the actual endpoint is left multiplied by
+\[
+                        \sum_{i\text{ a switch}}\varepsilon_i b_{S_i}.
+\]
+This follows by moving each inserted $b$ through its prefix by conjugation. Thus the conditional endpoint entropy for the given record is exactly $F$ of this list.
+
+
+\newpage
+Take $B=\{0,\ldots,n-1\}^3$ in $L$, so $F(B)=|B|\lqtwo$. In taking the expectation of the right side of \eqref{path}, use actual step numbers $i<j$. We spell out the conditioning for one pair.
+
+Require switches at $i$ and $j$, an event of probability $\varepsilon^2$. Reveal everything strictly after $j$. The subsequent switch sites relative to $S_j$ form a fixed multiset, because the projected movement at $j$ is fixed. Reveal also the labels and all non-cube outcomes at times strictly between $i$ and $j$. The difference $Z=S_j-S_i$ is now a fixed vector plus three independent $\operatorname{Bin}(K,1/2)$ variables in the lattice coordinates, where $K$ counts the cube labels between $i$ and $j$. Its possible values are in a translate $W$ of $\{0,\ldots,K\}^3$. Thus
+\[
+  |B+W|/|B|\le8,\qquad
+  \max_z\PP(Z=z\mid\text{revealed data})\le a_K^3,\quad
+  a_k=2^{-k}\binom{k}{\lfloor k/2\rfloor}.
+\]
+Lemma~\ref{loss} applies. The dependence of the relative later sites on the absolute position has disappeared. No conditioning on that absolute position has been made.
+
+Before revealing the intermediate labels, $K$ has law $\operatorname{Bin}(j-i-1,\eta)$. We use the elementary bound
+\begin{equation}\label{occup}
+           \sum_{l\ge0}\E a_{K_l}^3\le 3/\eta,
+     \qquad K_l\sim\operatorname{Bin}(l,\eta).
+\end{equation}
+Indeed $a_{2m+1}=a_{2m+2}=\frac{2m+1}{2m+2}a_{2m}$. Induction from $a_0=1$ gives $(2m+1)a_{2m}^2\le1$, using $(2m+1)(2m+3)\le(2m+2)^2$. Hence $(k+1)a_k^2\le1$ for both parities, and $a_k^3\le2(a_k-a_{k+2})$. The sum of the cubes is at most $2(a_0+a_1)=3$. The count of successes in successive Bernoulli trials of parameter $\eta$ spends mean $1/\eta$ instants at each integer, proving \eqref{occup}.
+
+By \eqref{path}, conditioning reduces entropy, and therefore
+\[
+ \mathcal H(\nu^{*kn})
+ \ \ge\ n\varepsilon\lqtwo-8n\varepsilon^2\lqtwo\frac3\eta
+ \ \ge\ \tfrac12 n\varepsilon\lqtwo
+\]
+if $\varepsilon\le\eta/48$. This contradicts $h(\nu)=0$.
+\end{proof}
+
+The proof also works if $\liminf_n F(\{0,\dots,n-1\}^3)/n^3>0$, with a smaller $\varepsilon$. In this case too, the kernel of the action meets $L$ trivially. A nonzero kernel vector would leave only $O(n^2)$ distinct orbit elements in the box and at most $O(n^2\log n)$ entropy. No restriction on the rank of the ambient abelian group is used.
+
+
+\newpage
+\section{Finding a dissociated orbit}
+
+We include the polynomial argument needed for the rank-three directions. This is the flat-coefficient case of the quantitative result in \cite{height}. A public Lean proof by \texttt{@alinamuliak} using Claude \cite{pr} addresses the ordinary-polynomial question independently. We make no priority claim for the yes-or-no polynomial answer.
+
+\begin{lemma}\label{space}
+Let $P$ be a nonconstant irreducible integer Laurent polynomial which divides no binomial $X^v-1$ with $v\ne0$. At every sufficiently large integer $l$, $P$ divides no nonzero polynomial of the form $\sum a_s X^{ls}$ with $a_s\in\{0,\pm1\}$.
+\end{lemma}
+\begin{proof}
+If a vertex coefficient of $P$ has absolute value at least two, expose it by a linear functional which also has a unique maximum on the other factor. The product has an extreme coefficient of magnitude at least two. Otherwise choose a primitive integer height separating the exponents of $P$ and take it as the last coordinate in an integral unimodular basis. Translation by a monomial makes $P=P(z,y)$ polynomial in that coordinate $y$, with signed monomials as the extreme coefficients. Common dilation is preserved by the basis change.
+
+Boyd's multivariate Kronecker theorem \cite{boyd} gives $m(P)>0$ for the logarithmic Mahler measure. Jensen's formula in $y$, then integration over the other unit circles, gives
+\[
+  m(P)=\int\sum_{P(z,\lambda)=0}\log^+|\lambda|\,dz .
+\]
+Thus some fibre has a root outside the unit circle. Enclose it by a small circle $\Gamma$ in $|y|>r>1$ avoiding the other distinct roots. On a small real cube of parameters $\theta$ with $z=e^{i\theta}$, the number $b$ of roots inside is fixed and positive, counted with multiplicity. For $j\ge0$ set
+\[
+ K_j(\theta)=\frac{1}{2\pi i b}\int_\Gamma y^{-j}
+            \frac{P_y(e^{i\theta},y)}{P(e^{i\theta},y)}\,dy.
+\]
+Then $K_0=1$, and derivatives of any fixed order are $O(r^{-j})$ on a slightly smaller cube by differentiation of the quotient on the contour.
+
+Normalize a top term of the supposed multiple to $1$, so every other term is $\pm z^u y^{-j}$ with $(u,j)\ne0$, $j\ge0$ and all indices multiples of $l$. Average the identity at the enclosed roots and integrate against a fixed smooth probability density supported inside the cube. The contribution at $(u,j)$ is bounded by
+\[
+                 C r^{-j}(1+\|u\|_\infty)^{-m-2},
+                  \qquad m=\dim z,
+\]
+by integration by parts. The bound is summable over all $(u,j)$, so its sum over the allowed nonzero indices tends to zero as $l\to\infty$. It cannot cancel $1$. When $m=0$ the geometric bound alone suffices.
+\end{proof}
+
+
+\newpage
+\begin{proof}[Proof of the positive direction of Theorem~\ref{test}]
+The cyclic module $Rb$ maps onto $R/\p$ by $ab\mapsto a+\p$. It suffices to find a dissociated orbit of $1$ there. Since $D$ generates $k$ over its prime field, when $d\ge3$ choose three algebraically independent elements of $D$. Their Laurent monomials are linearly independent over the prime field. This suffices even in characteristic two.
+
+In the remaining case $k$ has characteristic zero, $d=2$ and $r\ge3$. Choose two algebraically independent elements of $D$ and a third extending them to a multiplicatively independent triple. The kernel of evaluation on the triple in $\Q[X_1^{\pm1},X_2^{\pm1},X_3^{\pm1}]$ is a height-one prime by the dimension formula. It is principal by unique factorization. Contraction to integer coefficients gives a primitive irreducible generator by Gauss's lemma. Multiplicative independence excludes the binomials in Lemma~\ref{space}. Hence taking all three elements to a common sufficiently large power gives distinct subset sums of their Laurent monomials. Lifting the multipliers to $Q$ gives a copy of $\Z^3$, since no multiplicative relation is possible. In $H/N_{i+1}$ apply Theorem~\ref{transfer} to $M_i$ and $b$. Every adapted law projects to an adapted law and entropy can only decrease on projection. Lemma~\ref{finite} gives the assertion on $G$.
+\end{proof}
+
+\section{The converse}\label{negative}
+
+We use one comparison theorem of Erschler and Frisch \cite[Corollary 4.4]{ef}. Suppose two extensions have the same quotient, the same abelian kernel and the same action on that kernel. If two finite-entropy laws have the same quotient projection and the second is nondegenerate, Liouville for the second implies Liouville for the first. We apply this in the direction where the second group is a split extension. The proof below does not require the order on pairs in their triangular reduction.
+
+\begin{lemma}\label{domain}
+Let $D$ be a finitely generated subgroup of the multiplicative group of a field $k$, generating $k$ over its prime field. Denote by $A$ the subring generated by $D$ and $1$. Consider the walk on $A\rtimes D$ which adds an independent uniform element of $\{-1,0,1\}$ to the additive component in local coordinates and then takes a symmetric generating step in $D$ of finite second moment. If \eqref{criterion} fails, the walk is Liouville.
+\end{lemma}
+\begin{proof}
+The additive step means the image of the indicated uniform law, allowing coincidences in characteristic two. The walk generates as a semigroup. When $r\le2$, the projected walk on $D$ is recurrent by the finite-variance recurrence theorem. The return walk on $A$ generates it as a semigroup by decomposition of positive loops. It is Liouville by the abelian Choquet--Deny theorem \cite{cd}. Hitting $A$ from every starting point and optional stopping give the conclusion.
+
+
+\newpage
+We give the small-dimension argument for completeness, following the cautiousness method of \cite[\S8]{ef}. In the remaining cases $d\le2$ in positive characteristic and $d\le1$ in characteristic zero. Choose a transcendence basis $t_1,\dots,t_d$ from $D$. The field $k$ has finite degree over $k_0(t_1,\dots,t_d)$. In a fixed vector space basis containing $1$, multiplication by the elements of a finite symmetric generating set of $D$ has matrices with a common nonzero polynomial denominator $f$. Coefficients in characteristic zero may be taken integral after clearing denominators.
+
+For an integer $R\ge1$, every element of $D$ of word length at most $R$ is represented with denominator $f^R$ and numerator coordinates of degrees $O(R)$. One can pad the products by the identity. In characteristic zero the numerator coefficients are bounded by $e^{CR}$ by a polynomial $\ell^1$ norm and matrix multiplication. Thus if the projected walk stays inside radius $R$ up to time $n$, the logarithm of the number of possible endpoints is at most
+\begin{equation}\label{count}
+  \begin{cases}
+     C R^d+C\log(2R) &\text{in positive characteristic},\\
+     C R^d(R+\log(2n))+C\log(2R)&\text{in characteristic zero}.
+  \end{cases}
+\end{equation}
+Indeed, the additive endpoint is a signed sum of at most $n$ such elements and the projection has polynomially many possibilities.
+
+For each fixed $\delta>0$ the choice $R=\lceil\delta\sqrt n\rceil$ gives this event a probability bounded away from zero for all sufficiently large $n$. This follows from the functional central limit theorem on the free part of $D$, since Brownian motion has positive probability to stay in any open ball about its starting point up to time one. The torsion subgroup is finite. The endpoint information $-\log\mu^{*n}(X_n)/n$ converges in probability to $h(\mu)$ by the entropy theorem \cite{kv}, or directly by Kingman's theorem \cite{king} applied to the subadditive information of consecutive products. A set of $\exp(an)$ endpoints cannot have probability bounded away from zero when $a<h(\mu)$, by splitting at the information level $(a+h(\mu))/2$. From \eqref{count} we get $h(\mu)\le C\delta^2$. Let $\delta\downarrow0$ and use Lemma~\ref{eq}.
+\end{proof}
+
+\begin{lemma}\label{layer}
+Let $Q$ be finitely generated abelian. Let $U\to Q$ be a surjection and let $A$ be a countable $\Z[Q]$-module. Suppose no cyclic submodule of $A$ has a prime quotient satisfying \eqref{criterion}. Let
+\[
+                        1\longrightarrow A\longrightarrow V
+                          \longrightarrow U\longrightarrow1
+\]
+induce the stated action. A nondegenerate finite-entropy law on $V$ is Liouville if its projection on $U$ is nondegenerate and Liouville, and the further projection on $Q$ is symmetric of finite second moment.
+\end{lemma}
+
+
+\newpage
+\begin{proof}
+First suppose $A=R/\p$, $R=\Z[Q]$, for a proper prime $\p$. Use the split comparison with $A\rtimes U$. In it, perform an independent switch as in Lemma~\ref{domain} and then a step of the given law on $U$. The zero switch provides pure $U$ steps and hence their inverses by nondegeneracy. Cancelling the step after either sign gives a pure switch. As $1$ generates $A$ over $R$, the split law generates as a semigroup. Identify $A$ with the subring generated by $D$ and $1$ in the fraction field. The endpoint is determined by the endpoint in $U$ and its image in $A\rtimes D$. Both have zero asymptotic entropy, the latter by Lemma~\ref{domain}. Subadditivity of joint entropy and the comparison give the result.
+
+Next suppose $A$ is finitely generated over $R$. The ring is Noetherian as $Q$ is finitely generated abelian. Take a finite prime filtration
+$0=A_0\subset \cdots\subset A_s=A$. Each layer $A_j/A_{j-1}\cong R/\p_j$ is a quotient of a cyclic submodule, by lifting the residue of $1$. Thus \eqref{criterion} fails on every layer. Apply the preceding argument successively to $V/A_j$ starting at $V/A_s$, adjoining one layer at a time. At each step the intermediate quotient still maps to $Q$, with unchanged projected law there.
+
+Finally take countable $A$. In the split group use an independent symmetric full-support additive switch $Y$ of finite entropy, followed by the given $U$ step. Enumerate $A$, use geometric weights and symmetrize. Truncate $Y$ to a finite symmetric set containing zero, replacing its other values by zero. The truncated walk is nondegenerate on $A'\rtimes U$ where $A'$ is the finitely generated module of retained symbols. The preceding case gives zero asymptotic entropy.
+
+To reconstruct the original endpoint, store the truncated endpoint, the sequence of discarded values (zero for a retained one), and the positions in $Q$ of the discarded switches. Positions can be stored as successive differences starting at zero. If $\epsilon$ is the discard probability, the values cost $n\mathcal H(Y_{\rm disc})$ and specify the number of differences. Their total expected length is at most $Cn$ since disjoint intervals of the projected path suffice. Conditional on the discarded values, compare the difference list with independent letters of law $e^{-\delta |q|}/Z_\delta$ on $Q$. This costs at most
+\[
+                        \delta Cn+\epsilon n\log Z_\delta
+\]
+in conditional entropy, and $Z_\delta<\infty$ for every $\delta>0$. First exhaust $A$, using $\mathcal H(Y_{\rm disc})\to0$, then let $\delta\downarrow0$. This gives zero asymptotic entropy for the full split law. The comparison gives the assertion.
+\end{proof}
+
+
+\newpage
+\begin{proof}[Conclusion of Theorems~\ref{main} and \ref{test}]
+Suppose \eqref{criterion} never occurs. Start with a symmetric adapted law of finite second moment. By Lemma~\ref{finite} its return law on $H$ has the same properties. It is nondegenerate by symmetry. Its projection to $Q$ is Liouville by Choquet--Deny. Apply Lemma~\ref{layer} to $H/N_{i+1}\to H/N_i$ in increasing order of $i$. The final conclusion is Liouville for $H$ and hence for $G$. The proof uses only a finite normal series with the prescribed actions. The alternatives are exclusive by considering a simple walk. This completes the proof, with the linear case reduced as on page 2.
+\end{proof}
+
+\begin{corollary}\label{hered}
+In the classes of Theorem~\ref{main}, case 1 passes to finitely generated subgroups.
+\end{corollary}
+\begin{proof}
+Intersect a subgroup with $H$ and intersect the chosen series with this intersection. The layers inject into the original layers and the new abelian quotient injects into $Q$. A positive test in the subgroup would provide the same dissociated lattice in an ambient layer, which gives case 2 by Theorem~\ref{transfer}. For linear groups in case 1, amenability supplies $H$ as above.
+\end{proof}
+
+\section{An explicit test for triangular groups}\label{tri}
+Let $H$ be a finitely generated group of upper triangular matrices over a field. Say $(i,j)$, $i<j$, is \emph{valid} if there is a unipotent $u\in H$ with $u_{ij}\ne0$ and all other strictly upper entries \emph{inside} the principal interval $[i,j]$ zero. This is the convention in the introduction to \cite{ef}, pp.~2--3. Let
+\[
+           D_{ij}=\{g_{ii}/g_{jj}:g\in H\},\qquad k_{ij}=k_0(D_{ij}).
+\]
+
+\begin{corollary}\label{tri-test}
+Case 2 holds exactly when a valid pair has $D_{ij},k_{ij}$ satisfying \eqref{criterion}. The test also applies using any finite-index triangular subgroup.
+\end{corollary}
+\begin{proof}
+For sufficiency restrict all matrices to the principal interval. This is a homomorphism, and the witness restricts to $I+aE_{ij}$, $a\ne0$. All its conjugates there are $I+a(g_{ii}/g_{jj})E_{ij}$. Apply the orbit construction and Theorem~\ref{transfer} to this image.
+
+Conversely, take $N$ to be the unipotent kernel of the diagonal map. Make successive entries of $N$ zero in order of increasing $j-i$, breaking ties arbitrarily. After the preceding entries vanish, the next entry adds under multiplication and transforms by $g_{ii}/g_{jj}$ under conjugation. This follows by restriction to the interval. Each nonzero layer therefore supplies a valid pair and embeds additively in the field.
+
+
+\newpage
+Every nonzero cyclic submodule of such a layer is isomorphic as a module to the subring generated by $D_{ij}$ and $1$. Passing to a prime quotient cannot increase the rank of the image of $D_{ij}$ or its transcendence degree. For the latter assertion, lift independent multipliers from the quotient. A primitive integral polynomial relation in characteristic zero would remain nonzero as a polynomial modulo any prime. In fixed positive characteristic use coefficients from the prime field. A change of characteristic can only go from zero to positive, where the threshold on $d$ increases. Thus a positive test in the series implies a positive pair.
+\end{proof}
+
+This test is finite in the number of matrix positions. We make no algorithmic assumption about how the ground field is specified. We conclude by spelling out three distinctions concerning the printed questions.
+
+\paragraph{The order on intervals.}
+In \cite[Definition 6.1 and Figure 2]{ef}, the written order $(i,j)\le_U(i',j')$ means that the first interval contains the second. The inequality for the vanishing entries in that definition would therefore require zero entries in \emph{containing} intervals. The introduction and the condition $>_U$ in Theorem 6.4(2) use the opposite convention. To see the effect, conjugate the abelian group generated by
+\[
+  I+E_{12},\quad \diag(1,1,d),\qquad d\in\langle x_1,x_2,x_3\rangle
+\]
+over $\Q(x_1,x_2,x_3)$ by $T=I+E_{23}$, using $T^{-1}gT$. The first generator becomes $I+E_{12}+E_{13}$. Under a containing-interval condition $(1,3)$ would be valid, with three independent multipliers, despite the entire group being abelian. Under the inside convention the entry at $(1,2)$ prevents this. Corollary~\ref{tri-test} has its own proof in both directions.
+
+\paragraph{Central scalars in Question 1 of \cite{ef}.}
+The intrinsic criterion distinguishes a rank-two multiplier group from one of higher rank. A literal reading of the question for \emph{unmodified} basic blocks in the given representation admits the following exception. Over $\Q(x,y)$ take
+\[
+             \langle I+E_{12},\ \diag(1,x),\ \diag(1,y),\ 2I\rangle.
+\]
+Every finite-index subgroup contains positive powers of the four generators. Its basic block contains the unit switch and powers of both pure diagonal moves, hence contains the restricted integer-lamp wreath product over $\Z^2$. The block also has a nontrivial central scalar, whereas a restricted wreath product with nontrivial lamps over $\Z^2$ has trivial center. Indeed a central element cannot move a single-site lamp, and a shift-invariant finite configuration is trivial. Yet the multiplier rank is two, so all simple walks are Liouville. Removing central scalars as in \cite[Remark 6.2]{ef} puts this example back in the rank-two exception. The intrinsic stability problem is unaffected.
+
+
+\newpage
+\paragraph{The centering assumption.}
+The final alternative of \cite[Theorem C]{efr} as printed on p.~3 says finite second moment. Symmetry appears in its abstract, and the earlier comparison paper uses centering for the low-dimensional conclusion \cite[Corollary 8.15]{ef}. Without a restriction on drift this alternative fails. Consider integer lamps over $\Z$, represented by
+\[
+             \begin{pmatrix}t^n&\sum_j a_j t^j\\0&1\end{pmatrix}
+              \quad\text{over }\Q(t).
+\]
+Move right with probability $1/2$, left with probability $1/4$, or change the current lamp by $+1$ or $-1$ with probability $1/8$ each. The position tends to $+\infty$ almost surely. The lamp at zero stabilizes. The probability that its final value equals zero is bounded and harmonic. At position zero with varying initial value $a_0$, the probabilities are the masses of one integer distribution in reverse order. They cannot all be equal. The only multiplier direction here has rank one.
+
+\subsection{An example with extra relations}
+
+Let $x,z$ be algebraically independent, and consider the multiplicative group
+\[
+  D=\langle x^2,(1+x)^2,z^2,1+z^2\rangle
+         \ \le\ \Q(x,z)^\times.
+\]
+It has rank four, by the distinct irreducible factors in $\Q[x,z]$. Take the additive group of $\Z[D]$ inside the field, with the multiplication action of $D$, and form the semidirect product with $D$. Here $\Z[D]$ denotes the image of the group ring. This group is in case 2. A switch of size $1$ at each of three \emph{distinct} positions can already have a collision, since
+\[
+                         b_{1}+b_{z^2}=b_{1+z^2},\qquad b_d=d.
+\]
+On the left the two elements are $1$ and $z^2$, on the right the single fourth generator. Thus counting distinct visited sites in $D$ as independent bits gives an incorrect argument. Moreover a typical centered simple projected walk has only $O(\sqrt n)$ expected visits up to time $n$ to any fixed rank-three subgroup. This follows by projection onto an infinite cyclic quotient vanishing on that subgroup and the one-dimensional local central limit bound. Theorem~\ref{transfer} uses the subgroup to bound information loss throughout the ambient walk.
+
+\paragraph{Scope.}
+Theorem~\ref{main} concerns the law on the group it generates. It does not assert a stability theorem for arbitrary finitely generated groups, or triviality for all finite-entropy laws in case 1. The construction of Forghani and Frisch \cite{ff} concerning mixtures of Liouville measures allows measures outside the finite-second-moment class.
+
+\newpage
+\section{Formal verification and its scope}\label{formal}
+
+The file \texttt{OrbitEntropy.lean} proves the following finite statement in Lean 4.33.1 with Mathlib. Fix the lattice injection $\iota:\mathbb N^3\to Q$ and an orbit map $q\mapsto b_q$ with translates given by additive automorphisms. Use the mixture from Section~\ref{positive}, with switch displacement $w$, cube offset $c$ and arbitrary finite residual law. If the subset sums in $\iota(\{0,\dots,n-1\}^3)$ are distinct and $0<48\varepsilon\le\eta$, then
+\[
+                        \E F(A_n)\ \ge\ n\varepsilon(\log 2)/2,
+\]
+where $A_n$ is the multiset of switch sites. The theorem is
+\texttt{OrbitEntropy.Model.orbit\_entropy}. The auxiliary order on $Q$ is arbitrary and need not be invariant.
+
+\paragraph{How the formal argument works.}
+The entropy definition uses the multiset of all $2^m$ sums. If the multiplicities are $n_j$ and $N=\sum n_j$, it computes $\log N-\sum n_j\log n_j/N$. The proof establishes diminishing gains by the log-sum inequality. It proves \eqref{concentrate} by finite sums and also gives a general path estimate. For the independent-step result it uses a recursion equivalent to the backwards argument. With $k$ initial independent cube steps, the remaining possible loss per site of $B$, in units of $\log 2$, is bounded by
+\[
+             \frac{8\varepsilon}{\eta}V(k),\qquad V(k)=2(a_k+a_{k+1}).
+\]
+The bound propagates since $V(k)-V(k+1)\ge a_k^3$. For $k=0$ it is at most $1/2$. Only the steps up to the fixed horizon enter the proof.
+
+\paragraph{A closed instance.}
+The file imports \texttt{SpacedPolynomials.lean}. In the quotient of the three-variable integer Laurent ring by any irreducible satisfying the binomial exclusion, the orbit of $1$ consists of the residue monomials. The declaration \texttt{OrbitEntropy.witness} proves existence of a common dilation such that the model with $\eta=1/2$, $\varepsilon=1/96$, $c=w=0$ and zero residual movement satisfies $\E F(A_n)\ge n\log(2)/192$ for every $n\ge1$. The more general declaration \texttt{laurent\_process} allows extra directions.
+
+\paragraph{Limits.}
+The formal expectation interface acts on all real functions and includes finite laws. For the application to a countable residual law one can truncate it in total variation. At each fixed $n$, $0\le F(A_n)\le n\log 2$ gives convergence of these expectations. This passage, identification with conditional group entropy, the boundary arguments and the module and group reductions are written proofs. The two formal files use only the standard axioms of propositional extensionality, classical choice and quotient soundness in the reported declarations. The standalone target \texttt{StabilityTarget.lean} names seven expanded statements: five polynomial or Laurent results, the closed quotient model, and the conditional finite-model entropy bound. These expose the quantifiers and hypotheses; none states the group dichotomy or the prime criterion. The repository records the exact source hashes, the pinned dependencies and the observed replay status separately from this mathematical scope.
+
+\newpage
+\small
+\begin{thebibliography}{99}
+\bibitem{boyd} D.~W. Boyd, \href{https://doi.org/10.1016/0022-314X(81)90033-0}{Kronecker's theorem and Lehmer's problem for polynomials in several variables}, J. Number Theory 13 (1981), 116--121.
+\bibitem{ef} A. Erschler and J. Frisch, \href{https://arxiv.org/abs/2206.11111v3}{Poisson boundary of group extensions}, arXiv:2206.11111v3 (2025). All numbering in this article refers to v3.
+\bibitem{efr} A. Erschler, J. Frisch and M. Rychnovsky, \href{https://arxiv.org/abs/2305.13231}{Poisson boundary for upper-triangular groups}, arXiv:2305.13231 (2023).
+\bibitem{ff} B. Forghani and J. Frisch, \href{https://arxiv.org/abs/2602.01318}{Non-stability of Liouville measures under convex combinations}, arXiv:2602.01318 (2026).
+\bibitem{cd} G. Choquet and J. Deny, Sur l'équation de convolution $\mu=\mu*\sigma$, C. R. Acad. Sci. Paris 250 (1960), 799--801.
+\bibitem{king} J.~F.~C. Kingman, The ergodic theory of subadditive stochastic processes, J. Roy. Statist. Soc. B 30 (1968), 499--510.
+\bibitem{kv} V.~A. Kaimanovich and A.~M. Vershik, Random walks on discrete groups, boundary and entropy, Ann. Probab. 11 (1983), 457--490.
+\bibitem{mad} M. Madiman, \href{https://www.stat.yale.edu/~mm888/Pubs/2008/ITW-sums08.pdf}{On the entropy of sums}, IEEE Information Theory Workshop (2008).
+\bibitem{malcev} A.~I. Mal'cev, \href{https://www.mathnet.ru/eng/sm5675}{On some classes of infinite soluble groups}, Mat. Sbornik 28(70):3 (1951), 567--588.
+\bibitem{height} W. Nilsson, \href{https://certxiv.org/abs/certxiv:2612.00064/exponential-height-and-the-spaced-polynomial-property}{\emph{Exponential height and the spaced polynomial property}}, certXiv:2612.00064, version 2 (2026). Technical work by ChatGPT/Codex.
+\bibitem{pr} \texttt{@alinamuliak}, \href{https://github.com/lefttosolve2/open-math-agents/pull/257713}{public proof submission for MO 466903}, Left to Solve, 11 December 2026.
+\bibitem{tits} J. Tits, \href{https://doi.org/10.1016/0021-8693(72)90058-0}{Free subgroups in linear groups}, J. Algebra 20 (1972), 250--270.
+\end{thebibliography}
+\end{document}

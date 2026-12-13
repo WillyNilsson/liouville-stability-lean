@@ -1,0 +1,3 @@
+Command: lake env leanchecker --fresh -v LiouvilleStability
+LEAN_NUM_THREADS=1
+replaying LiouvilleStability with --fresh
